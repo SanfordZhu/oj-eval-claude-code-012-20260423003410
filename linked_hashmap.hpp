@@ -31,7 +31,7 @@ public:
 	typedef pair<const Key, T> value_type;
 
 private:
-	static const size_t DEFAULT_CAPACITY = 16;
+	static const size_t DEFAULT_CAPACITY = 1024;
 	static const double LOAD_FACTOR;
 
 	struct Node {
@@ -60,7 +60,7 @@ private:
 	Equal equal_func;
 
 	size_t get_bucket_index(const Key &key) const {
-		return hash_func(key) % capacity;
+		return hash_func(key) & (capacity - 1);
 	}
 
 	void init() {
